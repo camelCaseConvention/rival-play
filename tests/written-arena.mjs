@@ -214,18 +214,25 @@ try{
   const callsBeforeFailure=gradingCalls;
   room=await ok(`written/rooms/${code}/grade`,{},ac);
   check(room.stage==='grading'&&room.gradingError&&gradingCalls===callsBeforeFailure+1,'Provider errors leave recoverable grading state');
+  check(room.gradingRetryAt===clock+5000,'A failed marking attempt exposes a short retry cooldown');
+  check((await call(`written/rooms/${code}/grade`,{retry:true},ac)).status===429&&gradingCalls===callsBeforeFailure+1,'A rapid retry is paced without another paid call');
   await ok(`written/rooms/${code}/grade`,{},ac);
   await ok(`written/rooms/${code}`,undefined,bc);
   check(gradingCalls===callsBeforeFailure+1,'Normal polling does not automatically retry a failed paid call');
   check((await call(`written/rooms/${code}/grade`,{retry:true},bc)).status===403,'Only the host can authorize a failed grading retry');
   gradingMode='invalid-evidence';
+  clock+=5001;
   room=await ok(`written/rooms/${code}/grade`,{retry:true},ac);
   check(room.stage==='grading'&&room.gradingError,'Fabricated supporting evidence cannot earn marks');
   gradingMode='invalid-marks';
+  clock+=5001;
   room=await ok(`written/rooms/${code}/grade`,{retry:true},ac);
   check(room.stage==='grading'&&room.gradingError,'Marks exceeding a rubric maximum are rejected');
   gradingMode='normal';
+  sqlite.prepare('UPDATE written_rooms SET grading_attempts=5 WHERE code=?').run(code);
+  clock+=5001;
   room=await ok(`written/rooms/${code}/grade`,{retry:true},ac);
+  check(room.stage==='reveal','A room stuck at the old five-attempt cap can recover after the cooldown');
   check(room.stage==='reveal'&&resultFor(room,aid).basePoints===100,'The host can recover grading without losing submitted answers');
 
   // Hold the provider response while another caller tries to grade the same question.

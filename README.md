@@ -66,6 +66,7 @@ node tests/integration.mjs
 node tests/math-rendering.mjs
 node tests/written-arena.mjs
 node tests/question-selection.mjs
+node tests/grading-evidence.mjs
 ```
 
 These checks use fabricated demonstration questions. The written-arena tests mock the grading providers and make no paid API calls. The original full-bank regression checks are retained with the private banks.
