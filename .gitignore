@@ -53,6 +53,8 @@ yarn-error.log*
 /private-data/
 /scripts/cs103-math-*.mjs
 /scripts/short-answer-rubrics.mjs
+/scripts/exam-priorities.mjs
+/tests/prediction-profile.mjs
 /scripts/import-cs103-bank.mjs
 /scripts/import-cs203-short-bank.mjs
 /scripts/import-question-bank.mjs

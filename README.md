@@ -10,6 +10,7 @@ A quiz clubhouse for CS203, with practice, live multiplayer matches, achievement
 - Live true/false duels and group games with host-controlled questions and Double Down.
 - CS203 written-answer arena: 74 questions, five minutes per question, private drafts, locked submissions, rubric feedback and an early-submit bonus of up to 10% of earned points.
 - OpenAI grading first, with optional DeepSeek fallback. Grading runs on the server.
+- Written rooms default to Exam focus when private prediction weights are loaded; hosts can choose equal chances instead. Questions do not repeat until the selected pool is exhausted.
 - Shared username/password accounts, with separate course progress and written-match records.
 - Achievements, cosmetic unlocks, and a hidden completion hall.
 
@@ -64,6 +65,7 @@ npx tsc --noEmit --incremental false
 node tests/integration.mjs
 node tests/math-rendering.mjs
 node tests/written-arena.mjs
+node tests/question-selection.mjs
 ```
 
 These checks use fabricated demonstration questions. The written-arena tests mock the grading providers and make no paid API calls. The original full-bank regression checks are retained with the private banks.

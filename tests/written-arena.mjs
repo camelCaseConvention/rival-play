@@ -114,12 +114,17 @@ try{
   check((await call('written/rooms',{questionCount:1},ac,'cs103')).status===403,'Cross-course room creation is rejected');
   const meta=await ok('written/meta',undefined,ac);
   check(meta.bankCount===bank.length&&meta.topics.length>0,'Written arena metadata comes from its own bank');
+  check(meta.predictionWeighting===bank.some(question=>(question.selectionWeight??1)>1),'Metadata reports whether a private prediction profile is loaded');
+  check((await call('written/rooms',{questionCount:1,selection:'invalid'},ac)).status===400,'Unknown question mixes are rejected');
   check((await call('written/rooms',{mode:'duel',questionCount:2},ac)).status===400,'Unsupported question counts are rejected');
-  async function match(questionCount=1){
-    const room=await ok('written/rooms',{mode:'duel',topic:'all',questionCount},ac);
+  async function match(questionCount=1,selection){
+    const room=await ok('written/rooms',{mode:'duel',topic:'all',questionCount,...(selection?{selection}:{})},ac);
+    check(room.config.selection===(selection??'predicted'),'New matches default to exam focus and preserve an explicit equal-chance choice');
     check(/^SA[A-Z2-9]{6}$/.test(room.code),'Written room codes use their own namespace');
     await ok(`written/rooms/${room.code}/join`,{},bc);
     const started=await ok(`written/rooms/${room.code}/start`,{},ac);
+    const state=JSON.parse(sqlite.prepare('SELECT state FROM written_rooms WHERE code=?').get(room.code).state);
+    check(new Set(state.ids).size===Math.min(bank.length,questionCount),'The chosen sequence has no duplicates before its pool is exhausted');
     clock=Math.max(clock,startTime(started)+1);
     return ok(`written/rooms/${room.code}`,undefined,ac);
   }
@@ -127,6 +132,7 @@ try{
     check(room.stage==='question'&&typeof room.question.prompt==='string','Players receive a written prompt during the question');
     function hasGradingSecret(value){return value&&typeof value==='object'&&Object.entries(value).some(([key,item])=>['modelAnswer','gradingNotes','rubric','criteria'].includes(key)&&item!=null&&item!==''&&(!Array.isArray(item)||item.length>0)||hasGradingSecret(item));}
     check(!hasGradingSecret(room),'Model answer, rubric and grading notes stay private before grading');
+    check(!JSON.stringify(room).includes('selectionWeight'),'Private per-question prediction weights are not sent to clients');
   }
   function startTime(room){return room.startsAt??room.deadline-300_000;}
   function resultFor(room,userId){return room.results.find(result=>result.userId===userId);}
@@ -201,7 +207,7 @@ try{
   check(JSON.stringify(sqlite.prepare('SELECT * FROM written_profiles ORDER BY user_id').all())===JSON.stringify(savedProfiles),'Finished match statistics and rewards are idempotent');
 
   // Failures remain visible and require an explicit host retry rather than polling spend.
-  room=await match(1);code=room.code;clock=startTime(room)+1000;
+  room=await match(1,'uniform');code=room.code;clock=startTime(room)+1000;
   await ok(`written/rooms/${code}/answer`,{seq:room.seq,text:'FULL Alice retry evidence'},ac);
   await ok(`written/rooms/${code}/answer`,{seq:room.seq,text:'FULL Bob retry evidence'},bc);
   gradingMode='provider-error';

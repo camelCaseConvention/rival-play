@@ -1,5 +1,5 @@
 export type WrittenCriterion={id:string;label:string;maxMarks:number;fullCredit:string;partialCredit:string;zeroCredit:string};
-export type WrittenQuestion={id:string;sourceNumber:string;topic:string;prompt:string;marks:number;answerGuidance:string;kind:string;modelAnswer:string;rubric:WrittenCriterion[];gradingNotes:string};
+export type WrittenQuestion={id:string;sourceNumber:string;topic:string;prompt:string;marks:number;answerGuidance:string;kind:string;modelAnswer:string;rubric:WrittenCriterion[];gradingNotes:string;selectionWeight?:number};
 export type GradingAnswer={answerId:string;text:string};
 export type GradedCriterion={id:string;label:string;earned:number;maxMarks:number;evidence:string;feedback:string};
 export type WrittenGrade={answerId:string;earnedMarks:number;maxMarks:number;criteria:GradedCriterion[];summary:string};
