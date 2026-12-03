@@ -1,0 +1,89 @@
+[
+  {
+    "id": "cs203-sa-demo-001",
+    "sourceNumber": "1",
+    "topic": "Demo · Parcel reasoning",
+    "prompt": "A fictional delivery bot named Pip carries two red parcels and one blue parcel. Describe its parcel inventory and explain the total parcel count.",
+    "marks": 2,
+    "answerGuidance": "You have five minutes. Answer both requested parts in sentences.",
+    "kind": "text",
+    "modelAnswer": "Pip carries two red parcels and one blue parcel. Adding two and one gives a total of three parcels.",
+    "rubric": [
+      {
+        "id": "c1",
+        "label": "Parcel inventory",
+        "maxMarks": 1,
+        "fullCredit": "States that Pip carries two red parcels and one blue parcel.",
+        "partialCredit": "Award 0.5 only for a correct but incomplete explanation of this criterion.",
+        "zeroCredit": "Award zero when the requested idea is absent or incorrect."
+      },
+      {
+        "id": "c2",
+        "label": "Total with working",
+        "maxMarks": 1,
+        "fullCredit": "Explains that two plus one gives three parcels.",
+        "partialCredit": "Award 0.5 only for a correct but incomplete explanation of this criterion.",
+        "zeroCredit": "Award zero when the requested idea is absent or incorrect."
+      }
+    ],
+    "gradingNotes": "Fabricated public demonstration question. Apply only these two criteria."
+  },
+  {
+    "id": "cs203-sa-demo-002",
+    "sourceNumber": "2",
+    "topic": "Demo · Parcel reasoning",
+    "prompt": "A fictional storage box holds at most six tokens and already contains four. Explain how many tokens can still be added and whether adding three tokens is allowed.",
+    "marks": 2,
+    "answerGuidance": "You have five minutes. Explain the calculation and the decision.",
+    "kind": "text",
+    "modelAnswer": "Two tokens can still be added because six minus four is two. Adding three would give seven tokens, which exceeds the limit of six.",
+    "rubric": [
+      {
+        "id": "c1",
+        "label": "Remaining capacity",
+        "maxMarks": 1,
+        "fullCredit": "Calculates six minus four as two remaining spaces.",
+        "partialCredit": "Award 0.5 only for a correct but incomplete explanation of this criterion.",
+        "zeroCredit": "Award zero when the requested idea is absent or incorrect."
+      },
+      {
+        "id": "c2",
+        "label": "Capacity decision",
+        "maxMarks": 1,
+        "fullCredit": "Explains that adding three produces seven and exceeds the six-token capacity.",
+        "partialCredit": "Award 0.5 only for a correct but incomplete explanation of this criterion.",
+        "zeroCredit": "Award zero when the requested idea is absent or incorrect."
+      }
+    ],
+    "gradingNotes": "Fabricated public demonstration question. No real examination material is included."
+  },
+  {
+    "id": "cs203-sa-demo-003",
+    "sourceNumber": "3",
+    "topic": "Demo · Code formatting",
+    "prompt": "Write a Java method named parcelScore that takes an integer count and returns count multiplied by three. Explain the value returned for a count of four.",
+    "marks": 2,
+    "answerGuidance": "You have five minutes. Include the method and a short explanation.",
+    "kind": "code",
+    "modelAnswer": "```java\nint parcelScore(int count) {\n    return count * 3;\n}\n```\n\nFor a count of four, the method returns twelve because four multiplied by three is twelve.",
+    "rubric": [
+      {
+        "id": "c1",
+        "label": "Working method",
+        "maxMarks": 1,
+        "fullCredit": "Provides an integer method accepting count and returning count multiplied by three.",
+        "partialCredit": "Award 0.5 only for a correct but incomplete explanation of this criterion.",
+        "zeroCredit": "Award zero when the requested idea is absent or incorrect."
+      },
+      {
+        "id": "c2",
+        "label": "Example explanation",
+        "maxMarks": 1,
+        "fullCredit": "Explains that input four produces twelve through multiplication by three.",
+        "partialCredit": "Award 0.5 only for a correct but incomplete explanation of this criterion.",
+        "zeroCredit": "Award zero when the requested idea is absent or incorrect."
+      }
+    ],
+    "gradingNotes": "Fabricated code-formatting demonstration. Equivalent valid Java implementations are accepted."
+  }
+]

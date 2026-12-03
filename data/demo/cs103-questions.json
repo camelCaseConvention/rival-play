@@ -1,0 +1,26 @@
+[
+  {
+    "id": "cs103-demo-001",
+    "topic": "Demo · Arithmetic notation",
+    "sourceNumber": "1",
+    "statement": "The demonstration calculation \\(17+24=41\\) is correct.",
+    "answer": true,
+    "explanation": "Adding \\(17\\) and \\(24\\) gives \\(41\\)."
+  },
+  {
+    "id": "cs103-demo-002",
+    "topic": "Demo · Arithmetic notation",
+    "sourceNumber": "2",
+    "statement": "The demonstration calculation \\(8\\cdot 7=55\\) is correct.",
+    "answer": false,
+    "explanation": "The product is \\(56\\), rather than \\(55\\)."
+  },
+  {
+    "id": "cs103-demo-003",
+    "topic": "Demo · Matrix notation",
+    "sourceNumber": "3",
+    "statement": "In the sample matrix \\(M=\\begin{bmatrix}13&22\\\\35&47\\end{bmatrix}\\), the second-row first-column entry is \\(35\\).",
+    "answer": true,
+    "explanation": "Reading row \\(2\\), column \\(1\\) gives \\(35\\)."
+  }
+]

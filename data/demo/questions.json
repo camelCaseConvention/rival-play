@@ -1,0 +1,34 @@
+[
+  {
+    "id": "cs203-demo-001",
+    "topic": "Demo · Fictional parcel service",
+    "sourceNumber": "1",
+    "statement": "In this fictional service, a parcel marked Ready may be collected. Parcel P7 is marked Ready, so it may be collected.",
+    "answer": true,
+    "explanation": "The example states that Ready parcels may be collected."
+  },
+  {
+    "id": "cs203-demo-002",
+    "topic": "Demo · Fictional parcel service",
+    "sourceNumber": "2",
+    "statement": "In this fictional service, each robot can carry at most two parcels. A robot carrying three parcels satisfies that limit.",
+    "answer": false,
+    "explanation": "Three is greater than the stated limit of two."
+  },
+  {
+    "id": "cs203-demo-003",
+    "topic": "Demo · Fictional status rules",
+    "sourceNumber": "3",
+    "statement": "The demo defines Open and Closed as mutually exclusive statuses. One item can have both statuses at the same time.",
+    "answer": false,
+    "explanation": "Mutually exclusive statuses cannot both apply."
+  },
+  {
+    "id": "cs203-demo-004",
+    "topic": "Demo · Fictional status rules",
+    "sourceNumber": "4",
+    "statement": "The demo awards one token for every delivered parcel. Delivering four parcels earns four tokens.",
+    "answer": true,
+    "explanation": "Four deliveries multiplied by one token each equals four tokens."
+  }
+]
