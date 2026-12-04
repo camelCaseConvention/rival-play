@@ -2,7 +2,9 @@
 
 A quiz clubhouse for CS203, with practice, live multiplayer matches, achievements, leaderboards, dark mode, and a hidden CS103 linear algebra mode. This source repository uses fabricated demonstration questions. The real course question banks and marking rubrics are private.
 
-[Live site](https://rival-play-ljt-203.ljtan99.chatgpt.site)
+This is the source archive. No live deployment is configured by this repository.
+
+[Reusable build guide and next-version UX notes](docs/building-a-gamified-quiz-site.md)
 
 ## Features
 
@@ -55,7 +57,7 @@ To return to the fabricated examples, run:
 node scripts/prepare-question-banks.mjs
 ```
 
-The prepared `data/*.json` files are ignored by Git. Only `data/demo/*.json` is tracked. Keep private data out of that demo directory. The live hosted app retains its full private banks.
+The prepared `data/*.json` files are ignored by Git. Only `data/demo/*.json` is tracked. Keep private data out of that demo directory. The full banks are preserved separately and privately.
 
 ## Checks
 
@@ -73,6 +75,6 @@ These checks use fabricated demonstration questions. The written-arena tests moc
 
 ## Hosting and secrets
 
-The live app is hosted with ChatGPT Sites on a Cloudflare Worker, with Cloudflare D1 storage. See [hosting details](docs/hosting.md) for the retained framework and deployment guidance. Creating or pushing this GitHub repository does not redeploy the live site.
+The original implementation used ChatGPT Sites on a Cloudflare Worker, with Cloudflare D1 storage. See [hosting details](docs/hosting.md) for the retained framework and deployment guidance. Creating or pushing this GitHub repository does not redeploy the live site.
 
 This repository contains the application source, fabricated samples and database schema. Full question banks, answer keys, course rubrics, API keys, `.env.local`, local databases, player records, sessions, generated builds and deployment archives are excluded. Production secrets remain in the hosting environment; `.env.example` contains only empty values and non-secret defaults. Never put provider keys in browser code or variables prefixed with `VITE_` or `NEXT_PUBLIC_`.
